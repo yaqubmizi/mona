@@ -1,0 +1,766 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>অফ-পেজ এসইও গাইড | ইয়াকুব মিজি অনিম</title>
+  <!-- Font Awesome 6 -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+  <!-- AOS Animation -->
+  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', 'Segoe UI', 'Noto Sans Bengali', system-ui, sans-serif;
+      transition: background 0.3s ease, color 0.3s ease;
+    }
+
+    /* ========== লাইট মোড (সফট পার্পল থিম) ========== */
+    :root {
+      --bg-primary: #faf5ff;
+      --bg-secondary: #ffffff;
+      --card-bg: #ffffff;
+      --text-primary: #3b0764;
+      --text-secondary: #6b21a5;
+      --border: #e9d5ff;
+      --accent: #9333ea;
+      --accent-soft: #a855f7;
+      --accent-light: #f3e8ff;
+      --accent-glow: rgba(147,51,234,0.08);
+      --gradient-1: linear-gradient(135deg, #9333ea, #a855f7);
+      --gradient-2: linear-gradient(135deg, #a855f7, #c084fc);
+      --gradient-bg: linear-gradient(135deg, #faf5ff, #f3e8ff);
+      --shadow: 0 8px 30px rgba(0,0,0,0.04);
+      --header-bg: rgba(255,255,255,0.92);
+    }
+
+    /* ========== ডার্ক মোড (সফট ডার্ক পার্পল) ========== */
+    body.dark {
+      --bg-primary: #1a0b2e;
+      --bg-secondary: #2d1b4e;
+      --card-bg: #241b3a;
+      --text-primary: #f3e8ff;
+      --text-secondary: #d8b4fe;
+      --border: #4a2d6e;
+      --accent: #c084fc;
+      --accent-soft: #d8b4fe;
+      --accent-light: #3d2a5e;
+      --accent-glow: rgba(192,132,252,0.1);
+      --gradient-1: linear-gradient(135deg, #c084fc, #d8b4fe);
+      --gradient-2: linear-gradient(135deg, #d8b4fe, #e9d5ff);
+      --gradient-bg: linear-gradient(135deg, #2d1b4e, #1a0b2e);
+      --shadow: 0 8px 30px rgba(0,0,0,0.2);
+      --header-bg: rgba(45,27,78,0.92);
+    }
+
+    body {
+      background: var(--bg-primary);
+      color: var(--text-primary);
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 1rem 1.5rem 2.5rem;
+    }
+
+    /* হেডার */
+    header {
+      background: var(--header-bg);
+      backdrop-filter: blur(12px);
+      border-radius: 1.5rem;
+      padding: 0.7rem 1.8rem;
+      margin-bottom: 1.8rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+      position: sticky;
+      top: 12px;
+      z-index: 100;
+    }
+
+    .logo h1 {
+      font-size: 1.3rem;
+      font-weight: 700;
+      background: var(--gradient-1);
+      background-clip: text;
+      -webkit-background-clip: text;
+      color: transparent;
+    }
+
+    .logo p {
+      font-size: 0.65rem;
+      color: var(--text-secondary);
+    }
+
+    .menu {
+      display: flex;
+      gap: 1.2rem;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .menu a {
+      text-decoration: none;
+      color: var(--text-secondary);
+      font-weight: 500;
+      transition: 0.2s;
+      font-size: 0.85rem;
+    }
+
+    .menu a:hover {
+      color: var(--accent);
+    }
+
+    .theme-toggle {
+      background: var(--accent-light);
+      border: 1px solid var(--border);
+      border-radius: 2rem;
+      padding: 0.4rem 1rem;
+      cursor: pointer;
+      color: var(--accent);
+      display: flex;
+      gap: 6px;
+      align-items: center;
+      font-weight: 500;
+      font-size: 0.75rem;
+    }
+
+    /* হিরো */
+    .hero {
+      text-align: center;
+      padding: 2.5rem 1.5rem;
+      background: var(--bg-secondary);
+      border-radius: 2rem;
+      margin-bottom: 2rem;
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: -50%;
+      left: -50%;
+      width: 200%;
+      height: 200%;
+      background: radial-gradient(circle, var(--accent-glow) 0%, transparent 70%);
+      opacity: 0.3;
+    }
+
+    .hero h1 {
+      font-size: 2.2rem;
+      font-weight: 700;
+      position: relative;
+      z-index: 1;
+    }
+
+    .gradient-text {
+      background: var(--gradient-1);
+      background-clip: text;
+      -webkit-background-clip: text;
+      color: transparent;
+    }
+
+    .hero p {
+      color: var(--text-secondary);
+      max-width: 650px;
+      margin: 0.8rem auto 0;
+      font-size: 0.95rem;
+      position: relative;
+      z-index: 1;
+    }
+
+    /* সেকশন */
+    .section {
+      margin: 2.5rem 0;
+    }
+
+    .section-header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 1.2rem;
+    }
+
+    .section-header i {
+      font-size: 1.5rem;
+      color: var(--accent);
+    }
+
+    .section-header h2 {
+      font-size: 1.4rem;
+      font-weight: 600;
+    }
+
+    /* গ্রিড */
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1.2rem;
+    }
+
+    /* কার্ড */
+    .card {
+      background: var(--card-bg);
+      border-radius: 1.2rem;
+      padding: 1.4rem;
+      border: 1px solid var(--border);
+      transition: all 0.3s ease;
+      box-shadow: var(--shadow);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .card::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 3px;
+      background: var(--gradient-1);
+      transform: scaleX(0);
+      transition: transform 0.3s;
+    }
+
+    .card:hover::after {
+      transform: scaleX(1);
+    }
+
+    .card:hover {
+      transform: translateY(-5px);
+      border-color: var(--accent-soft);
+    }
+
+    .card-icon {
+      font-size: 2rem;
+      margin-bottom: 0.8rem;
+      background: var(--gradient-1);
+      background-clip: text;
+      -webkit-background-clip: text;
+      color: transparent;
+    }
+
+    .card h3 {
+      font-size: 1.2rem;
+      margin-bottom: 0.5rem;
+      font-weight: 600;
+    }
+
+    .card p {
+      color: var(--text-secondary);
+      font-size: 0.85rem;
+      line-height: 1.5;
+    }
+
+    /* স্ট্রাটেজি স্টেপ */
+    .strategy-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 1rem;
+      padding: 1rem;
+      background: var(--card-bg);
+      border-radius: 1rem;
+      border: 1px solid var(--border);
+      margin-bottom: 1rem;
+      transition: 0.2s;
+    }
+
+    .strategy-item:hover {
+      transform: translateX(5px);
+      border-color: var(--accent);
+    }
+
+    .strategy-number {
+      width: 40px;
+      height: 40px;
+      background: var(--gradient-1);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      color: white;
+    }
+
+    /* চেকলিস্ট */
+    .checklist-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.8rem;
+      padding: 0.8rem;
+      background: var(--card-bg);
+      border-radius: 0.8rem;
+      border: 1px solid var(--border);
+      margin-bottom: 0.8rem;
+      transition: 0.2s;
+    }
+
+    .checklist-item:hover {
+      transform: translateX(5px);
+      border-color: var(--accent);
+    }
+
+    .check-icon {
+      color: var(--accent);
+      font-size: 1.1rem;
+      margin-top: 2px;
+    }
+
+    /* টুলস গ্রিড */
+    .tools-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+      gap: 1rem;
+    }
+
+    .tool-item {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 1rem;
+      padding: 0.8rem;
+      text-align: center;
+      transition: 0.2s;
+    }
+
+    .tool-item i {
+      font-size: 1.8rem;
+      background: var(--gradient-1);
+      background-clip: text;
+      -webkit-background-clip: text;
+      color: transparent;
+      margin-bottom: 0.4rem;
+    }
+
+    .tool-item span {
+      display: block;
+      font-size: 0.7rem;
+      font-weight: 500;
+    }
+
+    .tool-item:hover {
+      transform: translateY(-3px);
+      border-color: var(--accent);
+    }
+
+    /* মেট্রিক্স */
+    .metric-card {
+      text-align: center;
+      padding: 1rem;
+      background: var(--card-bg);
+      border-radius: 1rem;
+      border: 1px solid var(--border);
+      transition: 0.2s;
+    }
+
+    .metric-card:hover {
+      transform: translateY(-3px);
+      border-color: var(--accent);
+    }
+
+    .metric-number {
+      font-size: 1.6rem;
+      font-weight: 700;
+      background: var(--gradient-1);
+      background-clip: text;
+      -webkit-background-clip: text;
+      color: transparent;
+    }
+
+    /* ইন্সট্রাক্টর */
+    .instructor-card {
+      background: var(--gradient-1);
+      border-radius: 1.2rem;
+      padding: 1.5rem;
+      display: flex;
+      align-items: center;
+      gap: 1.2rem;
+      flex-wrap: wrap;
+      color: white;
+    }
+
+    .instructor-icon {
+      font-size: 3rem;
+    }
+
+    .instructor-info h3 {
+      font-size: 1.3rem;
+    }
+
+    .instructor-info p {
+      opacity: 0.9;
+      font-size: 0.85rem;
+    }
+
+    /* যোগাযোগ */
+    .contact-icons {
+      display: flex;
+      justify-content: center;
+      gap: 1.2rem;
+      margin-top: 0.8rem;
+      flex-wrap: wrap;
+    }
+
+    .contact-icon {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      padding: 0.6rem 1.5rem;
+      border-radius: 2rem;
+      text-decoration: none;
+      color: var(--text-primary);
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.85rem;
+      transition: 0.2s;
+    }
+
+    .contact-icon:hover {
+      border-color: var(--accent);
+      transform: translateY(-2px);
+    }
+
+    .creator {
+      text-align: center;
+      margin-top: 2rem;
+      padding: 1rem;
+      background: var(--accent-light);
+      border-radius: 1rem;
+      font-size: 0.8rem;
+    }
+
+    footer {
+      text-align: center;
+      padding: 1rem;
+      border-top: 1px solid var(--border);
+      margin-top: 2rem;
+      font-size: 0.7rem;
+      color: var(--text-secondary);
+    }
+
+    @media (max-width: 768px) {
+      .container { padding: 0.8rem 1rem; }
+      .hero h1 { font-size: 1.5rem; }
+      .section-header h2 { font-size: 1.2rem; }
+      header { flex-direction: column; gap: 0.6rem; text-align: center; }
+      .instructor-card { flex-direction: column; text-align: center; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <header data-aos="fade-down">
+    <div class="logo">
+      <h1><i class="fas fa-share-alt"></i> অফ-পেজ এসইও</h1>
+      <p>ওয়েবসাইটের বাইরে কর্তৃত্ব বাড়ানোর কৌশল</p>
+    </div>
+    <div class="menu">
+      <a href="#home">হোম</a>
+      <a href="#basics">বেসিক</a>
+      <a href="#strategies">স্ট্রাটেজি</a>
+      <a href="#checklist">চেকলিস্ট</a>
+      <a href="#tools">টুলস</a>
+      <a href="#contact">যোগাযোগ</a>
+      <button class="theme-toggle" id="darkModeToggle">
+        <i class="fas fa-moon"></i> <span>ডার্ক</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- হিরো -->
+  <div id="home" class="hero" data-aos="fade-up">
+    <h1><span class="gradient-text">অফ-পেজ এসইও</span> সম্পূর্ণ গাইড</h1>
+    <p>ব্যাকলিংক, সোশ্যাল সিগন্যাল, ব্র্যান্ড মেনশন — আপনার ওয়েবসাইটের বাইরের কার্যক্রমের মাধ্যমে র্যাঙ্ক বাড়ানোর কৌশল</p>
+  </div>
+
+  <!-- অফ-পেজ এসইও বেসিক -->
+  <div id="basics" class="section">
+    <div class="section-header" data-aos="fade-right">
+      <i class="fas fa-question-circle"></i>
+      <h2>🔗 অফ-পেজ এসইও কী?</h2>
+    </div>
+    <div class="grid-2">
+      <div class="card" data-aos="zoom-in" data-aos-delay="100">
+        <div class="card-icon"><i class="fas fa-globe"></i></div>
+        <h3>অফ-পেজ এসইও</h3>
+        <p>অফ-পেজ এসইও হলো আপনার ওয়েবসাইটের বাইরে করা সকল কার্যক্রম যা সার্চ ইঞ্জিন র্যাঙ্কিংকে প্রভাবিত করে। এটি মূলত ব্যাকলিংক, সোশ্যাল মিডিয়া মার্কেটিং, ব্র্যান্ড মেনশন এবং অন্যান্য বহিরাগত সিগন্যালের মাধ্যমে কর্তৃত্ব তৈরি করে।</p>
+      </div>
+      <div class="card" data-aos="zoom-in" data-aos-delay="150">
+        <div class="card-icon"><i class="fas fa-chart-line"></i></div>
+        <h3>কেন গুরুত্বপূর্ণ?</h3>
+        <p>গুগল কর্তৃত্বপূর্ণ ও বিশ্বাসযোগ্য সাইটকে প্রাধান্য দেয়। অফ-পেজ এসইও আপনার সাইটের ডোমেইন অথরিটি বাড়ায়, যা সরাসরি র্যাঙ্কিং উন্নত করে। ভালো ব্যাকলিংক ছাড়া প্রতিযোগিতায় টিকে থাকা কঠিন।</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- মূল স্ট্রাটেজি -->
+  <div id="strategies" class="section">
+    <div class="section-header" data-aos="fade-right">
+      <i class="fas fa-road"></i>
+      <h2>🎯 অফ-পেজ এসইও স্ট্রাটেজি</h2>
+    </div>
+    <div class="grid-2" style="gap: 1rem;">
+      <div class="strategy-item" data-aos="fade-up" data-aos-delay="100">
+        <div class="strategy-number">১</div>
+        <div><h3 style="font-size: 1rem;">ব্যাকলিংক বিল্ডিং</h3><p style="font-size: 0.8rem;">অন্যান্য কর্তৃপক্ষ সাইট থেকে আপনার সাইটে লিংক অর্জন করা। গেস্ট পোস্টিং, ব্রোকেন লিংক বিল্ডিং, রিসোর্স পেজ লিংকিং।</p></div>
+      </div>
+      <div class="strategy-item" data-aos="fade-up" data-aos-delay="120">
+        <div class="strategy-number">২</div>
+        <div><h3 style="font-size: 1rem;">সোশ্যাল মিডিয়া মার্কেটিং</h3><p style="font-size: 0.8rem;">ফেসবুক, টুইটার, লিংকডইন, ইনস্টাগ্রামে কন্টেন্ট শেয়ার করে ব্র্যান্ড সচেতনতা ও ট্রাফিক বাড়ানো।</p></div>
+      </div>
+      <div class="strategy-item" data-aos="fade-up" data-aos-delay="140">
+        <div class="strategy-number">৩</div>
+        <div><h3 style="font-size: 1rem;">গেস্ট ব্লগিং</h3><p style="font-size: 0.8rem;">অন্যান্য জনপ্রিয় ব্লগে অতিথি হিসেবে পোস্ট লেখা। এটি ব্যাকলিংক ও ব্র্যান্ড এক্সপোজার বাড়ায়।</p></div>
+      </div>
+      <div class="strategy-item" data-aos="fade-up" data-aos-delay="160">
+        <div class="strategy-number">৪</div>
+        <div><h3 style="font-size: 1rem;">ইনফ্লুয়েন্সার আউটরিচ</h3><p style="font-size: 0.8rem;">ইন্ডাস্ট্রি ইনফ্লুয়েন্সারদের সাথে সংযোগ তৈরি করে আপনার কন্টেন্ট শেয়ার করানো।</p></div>
+      </div>
+      <div class="strategy-item" data-aos="fade-up" data-aos-delay="180">
+        <div class="strategy-number">৫</div>
+        <div><h3 style="font-size: 1rem;">ফোরাম ও কমিউনিটি</h3><p style="font-size: 0.8rem;">Quora, Reddit, Facebook গ্রুপে অংশগ্রহণ করে ভ্যালু অ্যাড করা ও সাইটের লিংক শেয়ার করা।</p></div>
+      </div>
+      <div class="strategy-item" data-aos="fade-up" data-aos-delay="200">
+        <div class="strategy-number">৬</div>
+        <div><h3 style="font-size: 1rem;">ব্র্যান্ড মেনশন</h3><p style="font-size: 0.8rem;">অনলাইনে আপনার ব্র্যান্ডের উল্লেখ খুঁজে বের করে লিংক রিকোয়েস্ট করা।</p></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ব্যাকলিংকের প্রকারভেদ -->
+  <div class="section">
+    <div class="section-header" data-aos="fade-right">
+      <i class="fas fa-link"></i>
+      <h2>🔗 ব্যাকলিংকের প্রকারভেদ</h2>
+    </div>
+    <div class="grid-3">
+      <div class="card" data-aos="flip-left" data-aos-delay="100">
+        <i class="fas fa-crown" style="font-size: 1.6rem; background: var(--gradient-1); background-clip: text; -webkit-background-clip: text; color: transparent;"></i>
+        <h3>ডুফলো ব্যাকলিংক</h3>
+        <p>সবচেয়ে মূল্যবান ব্যাকলিংক। এটি সার্চ ইঞ্জিনে লিংক জুস পাস করে। গেস্ট পোস্ট, এডিটোরিয়াল লিংক ডুফলো হয়।</p>
+      </div>
+      <div class="card" data-aos="flip-left" data-aos-delay="150">
+        <i class="fas fa-ban" style="font-size: 1.6rem; color: #ef4444;"></i>
+        <h3>নোফলো ব্যাকলিংক</h3>
+        <p>সার্চ ইঞ্জিনে লিংক জুস পাস করে না। তবুও ট্রাফিক ও ব্র্যান্ড দৃশ্যমানতা বাড়ায়। কমেন্ট, ফোরামে সাধারণত নোফলো হয়।</p>
+      </div>
+      <div class="card" data-aos="flip-left" data-aos-delay="200">
+        <i class="fas fa-star" style="font-size: 1.6rem; background: var(--gradient-1); background-clip: text; -webkit-background-clip: text; color: transparent;"></i>
+        <h3>এডিটোরিয়াল ব্যাকলিংক</h3>
+        <p>সবচেয়ে মূল্যবান। যখন অন্য সাইট আপনার কন্টেন্ট পছন্দ করে নিজের মত করে লিংক দেয়।</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- অফ-পেজ এসইও চেকলিস্ট -->
+  <div id="checklist" class="section">
+    <div class="section-header" data-aos="fade-right">
+      <i class="fas fa-check-double"></i>
+      <h2>✅ অফ-পেজ এসইও চেকলিস্ট</h2>
+    </div>
+    <div class="grid-2">
+      <div>
+        <div class="checklist-item" data-aos="fade-up" data-aos-delay="50">
+          <i class="fas fa-check-circle check-icon"></i>
+          <div><strong>✓ গেস্ট পোস্টিং</strong><br><span style="font-size: 0.75rem;">হাই অথরিটি ব্লগে অতিথি পোস্ট লিখুন</span></div>
+        </div>
+        <div class="checklist-item" data-aos="fade-up" data-aos-delay="70">
+          <i class="fas fa-check-circle check-icon"></i>
+          <div><strong>✓ ব্রোকেন লিংক বিল্ডিং</strong><br><span style="font-size: 0.75rem;">ভাঙা লিংক খুঁজে আপনার কন্টেন্ট সুপারিশ করুন</span></div>
+        </div>
+        <div class="checklist-item" data-aos="fade-up" data-aos-delay="90">
+          <i class="fas fa-check-circle check-icon"></i>
+          <div><strong>✓ রিসোর্স পেজ লিংক</strong><br><span style="font-size: 0.75rem;">শিক্ষা ও রিসোর্স পেজে আপনার সাইট যুক্ত করুন</span></div>
+        </div>
+        <div class="checklist-item" data-aos="fade-up" data-aos-delay="110">
+          <i class="fas fa-check-circle check-icon"></i>
+          <div><strong>✓ স্কাইস্ক্র্যাপার টেকনিক</strong><br><span style="font-size: 0.75rem;">প্রতিযোগীর চেয়ে ভালো কন্টেন্ট তৈরি করুন</span></div>
+        </div>
+        <div class="checklist-item" data-aos="fade-up" data-aos-delay="130">
+          <i class="fas fa-check-circle check-icon"></i>
+          <div><strong>✓ সোশ্যাল মিডিয়া প্রোমোশন</strong><br><span style="font-size: 0.75rem;">নিয়মিত কন্টেন্ট শেয়ার করুন</span></div>
+        </div>
+      </div>
+      <div>
+        <div class="checklist-item" data-aos="fade-up" data-aos-delay="60">
+          <i class="fas fa-check-circle check-icon"></i>
+          <div><strong>✓ ফোরামে অংশগ্রহণ</strong><br><span style="font-size: 0.75rem;">Quora, Reddit এ ভ্যালু এড করুন</span></div>
+        </div>
+        <div class="checklist-item" data-aos="fade-up" data-aos-delay="80">
+          <i class="fas fa-check-circle check-icon"></i>
+          <div><strong>✓ ইনফ্লুয়েন্সার আউটরিচ</strong><br><span style="font-size: 0.75rem;">ইন্ডাস্ট্রি লিডারদের সাথে যোগাযোগ করুন</span></div>
+        </div>
+        <div class="checklist-item" data-aos="fade-up" data-aos-delay="100">
+          <i class="fas fa-check-circle check-icon"></i>
+          <div><strong>✓ ব্র্যান্ড মেনশন ট্র্যাকিং</strong><br><span style="font-size: 0.75rem;">আপনার ব্র্যান্ডের উল্লেখ খুঁজে লিংক নিন</span></div>
+        </div>
+        <div class="checklist-item" data-aos="fade-up" data-aos-delay="120">
+          <i class="fas fa-check-circle check-icon"></i>
+          <div><strong>✓ নিউজ আউটরিচ</strong><br><span style="font-size: 0.75rem;">সংবাদ মাধ্যমে আপনার সাইট কভার করান</span></div>
+        </div>
+        <div class="checklist-item" data-aos="fade-up" data-aos-delay="140">
+          <i class="fas fa-check-circle check-icon"></i>
+          <div><strong>✓ লোকাল ডিরেক্টরি লিস্টিং</strong><br><span style="font-size: 0.75rem;">স্থানীয় ডিরেক্টরিতে সাইট জমা দিন</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- গুরুত্বপূর্ণ মেট্রিক্স -->
+  <div class="section">
+    <div class="section-header" data-aos="fade-right">
+      <i class="fas fa-chart-simple"></i>
+      <h2>📊 অফ-পেজ এসইও মেট্রিক্স</h2>
+    </div>
+    <div class="grid-4">
+      <div class="metric-card" data-aos="fade-up" data-aos-delay="100">
+        <div class="metric-number">DA (ডোমেইন অথরিটি)</div>
+        <p>Moz-এর স্কোর (0-100)</p>
+      </div>
+      <div class="metric-card" data-aos="fade-up" data-aos-delay="130">
+        <div class="metric-number">DR (ডোমেইন রেটিং)</div>
+        <p>Ahrefs-এর স্কোর (0-100)</p>
+      </div>
+      <div class="metric-card" data-aos="fade-up" data-aos-delay="160">
+        <div class="metric-number">রেফারিং ডোমেইন</div>
+        <p>কতগুলো ইউনিক ডোমেইন লিংক দিয়েছে</p>
+      </div>
+      <div class="metric-card" data-aos="fade-up" data-aos-delay="190">
+        <div class="metric-number">ট্রাস্ট ফ্লো</div>
+        <p>লিংকের গুণগত মান স্কোর</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- খারাপ ব্যাকলিংক -->
+  <div class="section">
+    <div class="section-header" data-aos="fade-right">
+      <i class="fas fa-exclamation-triangle"></i>
+      <h2>⚠️ এড়িয়ে চলুন — খারাপ ব্যাকলিংক</h2>
+    </div>
+    <div class="grid-2">
+      <div class="card" data-aos="fade-up" data-aos-delay="100">
+        <i class="fas fa-ban" style="color: #ef4444;"></i>
+        <h3>যা করবেন না</h3>
+        <p>❌ স্প্যামি কমেন্ট লিংক<br>❌ লিংক ফার্ম ও PBN<br>❌ কৃত্রিম লিংক এক্সচেঞ্জ<br>❌ খুব কম অথরিটি সাইট থেকে লিংক<br>❌ পেইড লিংক (গুগল নীতিমালা বিরুদ্ধে)</p>
+      </div>
+      <div class="card" data-aos="fade-up" data-aos-delay="150">
+        <i class="fas fa-lightbulb" style="color: #22c55e;"></i>
+        <h3>যা করবেন</h3>
+        <p>✅ প্রাকৃতিক ও এডিটোরিয়াল লিংক<br>✅ ডাইভার্স অ্যাঙ্কর টেক্সট<br>✅ রেলেভেন্ট সাইট থেকে লিংক<br>✅ হাই ডোমেইন অথরিটি সাইট<br>✅ ভ্যালু এডিং কন্টেন্টের মাধ্যমে লিংক অর্জন</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- প্রয়োজনীয় টুলস -->
+  <div id="tools" class="section">
+    <div class="section-header" data-aos="fade-right">
+      <i class="fas fa-toolbox"></i>
+      <h2>🛠️ অফ-পেজ এসইও টুলস</h2>
+    </div>
+    <div class="tools-grid">
+      <div class="tool-item" data-aos="fade-up" data-aos-delay="50"><i class="fas fa-chart-line"></i><span>Ahrefs</span></div>
+      <div class="tool-item" data-aos="fade-up" data-aos-delay="80"><i class="fas fa-search"></i><span>SEMrush</span></div>
+      <div class="tool-item" data-aos="fade-up" data-aos-delay="110"><i class="fas fa-chart-simple"></i><span>Moz Pro</span></div>
+      <div class="tool-item" data-aos="fade-up" data-aos-delay="140"><i class="fas fa-link"></i><span>Majestic</span></div>
+      <div class="tool-item" data-aos="fade-up" data-aos-delay="170"><i class="fab fa-google"></i><span>গুগল সার্চ কনসোল</span></div>
+      <div class="tool-item" data-aos="fade-up" data-aos-delay="200"><i class="fas fa-chart-line"></i><span>BuzzSumo</span></div>
+      <div class="tool-item" data-aos="fade-up" data-aos-delay="230"><i class="fas fa-envelope"></i><span>Hunter.io</span></div>
+      <div class="tool-item" data-aos="fade-up" data-aos-delay="260"><i class="fas fa-chart-line"></i><span>Monitor Backlinks</span></div>
+    </div>
+  </div>
+
+  <!-- প্রশিক্ষক -->
+  <div id="instructor" class="section">
+    <div class="section-header" data-aos="fade-right">
+      <i class="fas fa-chalkboard-user"></i>
+      <h2>👨‍🏫 আপনার প্রশিক্ষক</h2>
+    </div>
+    <div class="instructor-card" data-aos="fade-up">
+      <div class="instructor-icon"><i class="fas fa-user-astronaut"></i></div>
+      <div class="instructor-info">
+        <h3>ইয়াকুব মিজি অনিম</h3>
+        <p>এসইও স্পেশালিস্ট ও লিংক বিল্ডার | ক্রিয়েটিভ এআই ইনস্টিটিউট</p>
+        <p>🎓 আলিম পড়াশোনা করছেন | অফ-পেজ এসইও, ব্যাকলিংক স্ট্রাটেজি ও ডিজিটাল মার্কেটিংয়ে দক্ষ</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- যোগাযোগ -->
+  <div id="contact" class="section">
+    <div class="section-header" data-aos="fade-right">
+      <i class="fas fa-paper-plane"></i>
+      <h2>📬 আমার সাথে যোগাযোগ করুন</h2>
+    </div>
+    <div class="card" data-aos="fade-up">
+      <div class="contact-icons">
+        <a href="https://www.facebook.com/share/1CvjZtcC7b/" target="_blank" class="contact-icon"><i class="fab fa-facebook-f"></i> ফেসবুক</a>
+        <a href="https://wa.me/8801868656094" target="_blank" class="contact-icon"><i class="fab fa-whatsapp"></i> হোয়াটসঅ্যাপ</a>
+        <a href="mailto:yakubmizi210@gmail.com" class="contact-icon"><i class="fas fa-envelope"></i> জিমেইল</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- ক্রিয়েটর -->
+  <div class="creator" data-aos="zoom-in">
+    <p><i class="fas fa-crown"></i> এই ওয়েবসাইটটি তৈরি করেছেন: <strong>ইয়াকুব মিজি অনিম</strong></p>
+  </div>
+
+  <footer>
+    <p>© ২০২৬ অফ-পেজ এসইও গাইড — কর্তৃত্ব তৈরি ও র্যাঙ্ক উন্নত করার কৌশল</p>
+  </footer>
+</div>
+
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+<script>
+  AOS.init({ duration: 500, once: true, offset: 30 });
+
+  const toggle = document.getElementById('darkModeToggle');
+  const body = document.body;
+
+  if (localStorage.getItem('theme') === 'light') {
+    body.classList.remove('dark');
+    toggle.innerHTML = '<i class="fas fa-moon"></i> <span>ডার্ক</span>';
+  } else {
+    body.classList.add('dark');
+    toggle.innerHTML = '<i class="fas fa-sun"></i> <span>লাইট</span>';
+  }
+
+  toggle.addEventListener('click', () => {
+    if (body.classList.contains('dark')) {
+      body.classList.remove('dark');
+      localStorage.setItem('theme', 'light');
+      toggle.innerHTML = '<i class="fas fa-moon"></i> <span>ডার্ক</span>';
+    } else {
+      body.classList.add('dark');
+      localStorage.setItem('theme', 'dark');
+      toggle.innerHTML = '<i class="fas fa-sun"></i> <span>লাইট</span>';
+    }
+  });
+</script>
+</body>
+</html>
